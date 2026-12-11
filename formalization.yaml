@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Rotkiewicz's theorem: infinitely many squarefree Mersenne numbers give infinitely many non-Wieferich primes"
+  description: >-
+    Rotkiewicz (1965) proved that if infinitely many Mersenne numbers 2^n - 1 are squarefree, then
+    infinitely many primes are not Wieferich primes. This project proves that implication in Lean,
+    for the exact statement Mersenne.rotkiewicz_infinite_non_wieferich_of_squarefree_mersenne in
+    Formal Conjectures, where it is listed as research solved with no proof. It does not prove
+    either the hypothesis or the conclusion, both of which are open.
+  authors:
+    - "Sven Hardy Benson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A41", "11A51"]
+
+sources:
+  - title: "Sur les nombres de Mersenne dépourvus de diviseurs carrés et sur les nombres naturels n, tels que n^2 | 2^n - 2"
+    authors:
+      - "A. Rotkiewicz"
+    type: "paper"
+    location: "Mat. Vesnik 2 (17) (1965), 78-80"
+    relationship: "independently-proves"
+    note: >-
+      The theorem formalised here is Rotkiewicz's. The submitter has not read the paper; it is cited
+      through Formal Conjectures and later literature, and the Lean proof was written without it.
+      If only finitely many primes were non-Wieferich, lifting the exponent shows every odd
+      Wieferich prime dividing 2^n - 1 divides it twice, so a squarefree 2^n - 1 divides the product
+      of the finitely many non-Wieferich primes, which bounds n.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/257e56652a37ca1bc24f201bb6eb248e558ab8c3/FormalConjectures/Wikipedia/Mersenne.lean"
+    relationship: "other"
+    note: >-
+      The Formal Conjectures statement, tagged research solved and left as sorry. Challenge.lean
+      copies the statement and its docstring verbatim, and copies IsWieferichPrimeBase and
+      IsWieferichPrime verbatim from FormalConjecturesForMathlib/NumberTheory/WieferichPrime.lean
+      (Apache-2.0).
+
+status:
+  scope: >-
+    Formalized: Mersenne.rotkiewicz_infinite_non_wieferich_of_squarefree_mersenne, the implication
+    from infinitely many squarefree Mersenne numbers (any exponent, not only primes) to infinitely
+    many non-Wieferich primes. Not formalized, and open: either the hypothesis or the conclusion.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A Claude Code agent, directed by the maintainer, wrote the Lean proof against Mathlib,
+        compiled it on Lean v4.35.0-rc2 and wrote the metadata.
+      cost:
+        wall_time: "unknown"
+        spend_usd: "subscription-based"
+        hardware: "cloud container"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean proof is AI-generated. The mathematical result is Rotkiewicz's; no novelty is claimed
+    for it.
+
+fidelity:
+  divergences: >-
+    None. The statement is the Formal Conjectures statement, copied verbatim with its definitions.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The proof is checked by the Lean kernel; #print axioms on the theorem gives only propext,
+    Classical.choice and Quot.sound. No human has reviewed the Lean proof for this submission.
+
+alignment:
+  namespace: "Mersenne"
+  statements:
+    - source: "Rotkiewicz 1965, as stated in Formal Conjectures"
+      lean: "Mersenne.rotkiewicz_infinite_non_wieferich_of_squarefree_mersenne"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact Formal Conjectures statement."
+
+acknowledgements: >-
+  The Formal Conjectures authors, for the statement and the definitions; Mathlib.
