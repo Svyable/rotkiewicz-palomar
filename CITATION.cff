@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: If you use this formalization, please cite it with the commit you used, together with Rotkiewicz's paper.
+type: software
+title: "Rotkiewicz's theorem on squarefree Mersenne numbers: a Lean 4 proof"
+authors:
+  - family-names: Benson
+    given-names: Sven Hardy
+    alias: Svyable
+license: Apache-2.0
+repository-code: https://github.com/Svyable/rotkiewicz-palomar
+references:
+  - type: article
+    title: "Sur les nombres de Mersenne dépourvus de diviseurs carrés et sur les nombres naturels n, tels que n^2 | 2^n - 2"
+    authors:
+      - family-names: Rotkiewicz
+        given-names: A.
+    journal: Mat. Vesnik
+    volume: "2 (17)"
+    start: 78
+    end: 80
+    year: 1965
